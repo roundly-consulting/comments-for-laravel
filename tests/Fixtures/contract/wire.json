@@ -1,0 +1,950 @@
+{
+    "errors": {
+        "rejected": "This comment contains content that is not allowed.",
+        "reply_in_locked_thread": "This thread is locked and cannot accept new or edited comments.",
+        "edit_in_locked_thread": "This thread is locked and cannot accept new or edited comments.",
+        "write_on_locked_subject": "This thread is locked and cannot accept new or edited comments.",
+        "empty": "A comment body cannot be empty.",
+        "too_long": "A comment body cannot be longer than 10 characters.",
+        "too_deep": "A reply cannot be nested deeper than 3 levels.",
+        "foreign_parent": "A reply must be posted on the same subject as the comment it replies to.",
+        "same_subject": "Comments cannot be transferred to the subject they already belong to.",
+        "meta_path": "The comment meta path [a.0] is invalid. Use dot-separated segments of lowercase letters, digits and underscores, none of them digits only."
+    },
+    "blocklisted": {
+        "so much spam": true,
+        "clean": false
+    },
+    "locks": {
+        "thread": {
+            "root": false,
+            "reply": true,
+            "grand_reply": true
+        },
+        "subject": {
+            "one": false,
+            "two": true
+        }
+    },
+    "threads": {
+        "remove": [
+            {
+                "id": 1,
+                "body": "Hello once more @cy",
+                "status": "approved",
+                "visible": true,
+                "parent_id": null,
+                "locked": false,
+                "author": {
+                    "id": 1,
+                    "type": "ActorTestModel"
+                },
+                "likes": {
+                    "count": 2,
+                    "viewer_state": {
+                        "liked": false,
+                        "reaction": null
+                    },
+                    "breakdown": {
+                        "like": 2
+                    }
+                },
+                "history": [
+                    {
+                        "revision": 1,
+                        "body": "Hello @bob and @nobody, meet @team.",
+                        "editor": {
+                            "id": 1,
+                            "type": "ActorTestModel"
+                        },
+                        "edited_at": "2026-01-01T00:00:09+00:00"
+                    },
+                    {
+                        "revision": 2,
+                        "body": "Hello again @bob",
+                        "editor": {
+                            "id": 2,
+                            "type": "ActorTestModel"
+                        },
+                        "edited_at": "2026-01-01T00:00:10+00:00"
+                    }
+                ],
+                "replies": [
+                    {
+                        "id": 2,
+                        "body": "Thanks, free stuff",
+                        "status": "approved",
+                        "visible": true,
+                        "parent_id": 1,
+                        "locked": false,
+                        "author": {
+                            "id": 2,
+                            "type": "ActorTestModel"
+                        },
+                        "likes": {
+                            "count": 0,
+                            "viewer_state": {
+                                "liked": false,
+                                "reaction": null
+                            },
+                            "breakdown": []
+                        },
+                        "history": [
+                            {
+                                "revision": 1,
+                                "body": "Thanks @ada.",
+                                "editor": null,
+                                "edited_at": "2026-01-01T00:00:12+00:00"
+                            }
+                        ],
+                        "replies": [],
+                        "created_at": "2026-01-01T00:00:01+00:00",
+                        "updated_at": "2026-01-01T00:00:16+00:00"
+                    }
+                ],
+                "created_at": "2026-01-01T00:00:00+00:00",
+                "updated_at": "2026-01-01T00:00:10+00:00"
+            },
+            {
+                "id": 5,
+                "body": "With meta",
+                "status": "approved",
+                "visible": true,
+                "parent_id": null,
+                "locked": false,
+                "author": {
+                    "id": 3,
+                    "type": "ActorTestModel"
+                },
+                "likes": {
+                    "count": 0,
+                    "viewer_state": {
+                        "liked": false,
+                        "reaction": null
+                    },
+                    "breakdown": []
+                },
+                "history": [],
+                "replies": [],
+                "created_at": "2026-01-01T00:00:04+00:00",
+                "updated_at": "2026-01-01T00:00:04+00:00"
+            },
+            {
+                "id": 6,
+                "body": "Needs review @cy",
+                "status": "approved",
+                "visible": true,
+                "parent_id": null,
+                "locked": false,
+                "author": {
+                    "id": 2,
+                    "type": "ActorTestModel"
+                },
+                "likes": {
+                    "count": 0,
+                    "viewer_state": {
+                        "liked": false,
+                        "reaction": null
+                    },
+                    "breakdown": []
+                },
+                "history": [],
+                "replies": [],
+                "created_at": "2026-01-01T00:00:05+00:00",
+                "updated_at": "2026-01-01T00:00:06+00:00"
+            }
+        ],
+        "placeholder": [
+            {
+                "id": 1,
+                "body": "Hello once more @cy",
+                "status": "approved",
+                "visible": true,
+                "parent_id": null,
+                "locked": false,
+                "deleted": false,
+                "author": {
+                    "id": 1,
+                    "type": "ActorTestModel"
+                },
+                "likes": {
+                    "count": 2,
+                    "viewer_state": {
+                        "liked": false,
+                        "reaction": null
+                    },
+                    "breakdown": {
+                        "like": 2
+                    }
+                },
+                "history": [
+                    {
+                        "revision": 1,
+                        "body": "Hello @bob and @nobody, meet @team.",
+                        "editor": {
+                            "id": 1,
+                            "type": "ActorTestModel"
+                        },
+                        "edited_at": "2026-01-01T00:00:09+00:00"
+                    },
+                    {
+                        "revision": 2,
+                        "body": "Hello again @bob",
+                        "editor": {
+                            "id": 2,
+                            "type": "ActorTestModel"
+                        },
+                        "edited_at": "2026-01-01T00:00:10+00:00"
+                    }
+                ],
+                "replies": [
+                    {
+                        "id": 2,
+                        "body": "Thanks, free stuff",
+                        "status": "approved",
+                        "visible": true,
+                        "parent_id": 1,
+                        "locked": false,
+                        "deleted": false,
+                        "author": {
+                            "id": 2,
+                            "type": "ActorTestModel"
+                        },
+                        "likes": {
+                            "count": 0,
+                            "viewer_state": {
+                                "liked": false,
+                                "reaction": null
+                            },
+                            "breakdown": []
+                        },
+                        "history": [
+                            {
+                                "revision": 1,
+                                "body": "Thanks @ada.",
+                                "editor": null,
+                                "edited_at": "2026-01-01T00:00:12+00:00"
+                            }
+                        ],
+                        "replies": [
+                            {
+                                "id": 3,
+                                "body": null,
+                                "status": "approved",
+                                "visible": true,
+                                "parent_id": 2,
+                                "locked": false,
+                                "deleted": true,
+                                "author": null,
+                                "replies": [],
+                                "created_at": "2026-01-01T00:00:02+00:00",
+                                "updated_at": "2026-01-01T00:00:18+00:00"
+                            }
+                        ],
+                        "created_at": "2026-01-01T00:00:01+00:00",
+                        "updated_at": "2026-01-01T00:00:16+00:00"
+                    }
+                ],
+                "created_at": "2026-01-01T00:00:00+00:00",
+                "updated_at": "2026-01-01T00:00:10+00:00"
+            },
+            {
+                "id": 5,
+                "body": "With meta",
+                "status": "approved",
+                "visible": true,
+                "parent_id": null,
+                "locked": false,
+                "deleted": false,
+                "author": {
+                    "id": 3,
+                    "type": "ActorTestModel"
+                },
+                "likes": {
+                    "count": 0,
+                    "viewer_state": {
+                        "liked": false,
+                        "reaction": null
+                    },
+                    "breakdown": []
+                },
+                "history": [],
+                "replies": [],
+                "created_at": "2026-01-01T00:00:04+00:00",
+                "updated_at": "2026-01-01T00:00:04+00:00"
+            },
+            {
+                "id": 6,
+                "body": "Needs review @cy",
+                "status": "approved",
+                "visible": true,
+                "parent_id": null,
+                "locked": false,
+                "deleted": false,
+                "author": {
+                    "id": 2,
+                    "type": "ActorTestModel"
+                },
+                "likes": {
+                    "count": 0,
+                    "viewer_state": {
+                        "liked": false,
+                        "reaction": null
+                    },
+                    "breakdown": []
+                },
+                "history": [],
+                "replies": [],
+                "created_at": "2026-01-01T00:00:05+00:00",
+                "updated_at": "2026-01-01T00:00:06+00:00"
+            }
+        ]
+    },
+    "queries": {
+        "latest": [
+            6,
+            5,
+            1
+        ],
+        "oldest": [
+            1,
+            5,
+            6
+        ],
+        "for_one": [
+            1,
+            2,
+            4,
+            5,
+            6,
+            7
+        ],
+        "pending": [],
+        "hidden": [
+            7,
+            8
+        ],
+        "visible": [
+            1,
+            2,
+            5,
+            6
+        ],
+        "by_cy": [
+            8,
+            7,
+            5
+        ],
+        "roots_with_deleted": [
+            1,
+            4,
+            5,
+            6,
+            7
+        ],
+        "meta_role": [
+            5
+        ],
+        "meta_number": [
+            5
+        ],
+        "meta_flag": [
+            5
+        ],
+        "meta_missing": [
+            1,
+            2,
+            4,
+            6,
+            7
+        ],
+        "meta_null_present": [
+            1,
+            2,
+            4,
+            6,
+            7
+        ],
+        "most_liked": [
+            1,
+            4,
+            5,
+            6,
+            7
+        ],
+        "moderation_tree": [
+            {
+                "id": 1,
+                "replies": [
+                    {
+                        "id": 2,
+                        "replies": []
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "replies": []
+            },
+            {
+                "id": 5,
+                "replies": []
+            },
+            {
+                "id": 6,
+                "replies": []
+            },
+            {
+                "id": 7,
+                "replies": []
+            }
+        ],
+        "public_tree": [
+            {
+                "id": 1,
+                "replies": [
+                    {
+                        "id": 2,
+                        "replies": []
+                    }
+                ]
+            },
+            {
+                "id": 5,
+                "replies": []
+            },
+            {
+                "id": 6,
+                "replies": []
+            }
+        ],
+        "deleted_tree": [
+            {
+                "id": 1,
+                "replies": [
+                    {
+                        "id": 2,
+                        "replies": [
+                            {
+                                "id": 3,
+                                "replies": []
+                            }
+                        ]
+                    }
+                ]
+            },
+            {
+                "id": 4,
+                "replies": []
+            },
+            {
+                "id": 5,
+                "replies": []
+            },
+            {
+                "id": 6,
+                "replies": []
+            },
+            {
+                "id": 7,
+                "replies": []
+            }
+        ],
+        "count_for_one": 6
+    },
+    "counts": {
+        "one": 4,
+        "two": 1,
+        "with_counts": [
+            4,
+            1
+        ]
+    },
+    "models": {
+        "is_placeholder": false,
+        "meta": {
+            "tickets": {
+                "role": "agent",
+                "n": 5,
+                "flag": true
+            },
+            "x": null
+        },
+        "meta_value": "agent",
+        "meta_default": "none",
+        "has_meta_null": true,
+        "has_meta_missing": false,
+        "history": [
+            {
+                "revision": 1,
+                "body": "Hello @bob and @nobody, meet @team.",
+                "editor": {
+                    "type": "ActorTestModel",
+                    "id": 1
+                }
+            },
+            {
+                "revision": 2,
+                "body": "Hello again @bob",
+                "editor": {
+                    "type": "ActorTestModel",
+                    "id": 2
+                }
+            }
+        ],
+        "multibyte": "ščťžýáíéúô"
+    },
+    "after_transfer": {
+        "approved_all": 0,
+        "hidden_all": 2,
+        "moved": 7,
+        "moved_again": 0,
+        "two_count": 8,
+        "two_with_deleted": 9
+    },
+    "rows": [
+        {
+            "id": 1,
+            "visible": true,
+            "status": "approved",
+            "parent_id": null,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 1
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "Hello once more @cy",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:00+00:00",
+            "updated_at": "2026-01-01T00:00:10+00:00",
+            "deleted": false
+        },
+        {
+            "id": 2,
+            "visible": true,
+            "status": "approved",
+            "parent_id": 1,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 2
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "Thanks, free stuff",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:01+00:00",
+            "updated_at": "2026-01-01T00:00:16+00:00",
+            "deleted": false
+        },
+        {
+            "id": 3,
+            "visible": true,
+            "status": "approved",
+            "parent_id": 2,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 3
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "Agreed!",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:02+00:00",
+            "updated_at": "2026-01-01T00:00:18+00:00",
+            "deleted": true
+        },
+        {
+            "id": 4,
+            "visible": false,
+            "status": "approved",
+            "parent_id": null,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 1
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "Private note",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:03+00:00",
+            "updated_at": "2026-01-01T00:00:20+00:00",
+            "deleted": false
+        },
+        {
+            "id": 5,
+            "visible": true,
+            "status": "approved",
+            "parent_id": null,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 3
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "With meta",
+            "locked": false,
+            "meta": {
+                "tickets": {
+                    "role": "agent",
+                    "n": 5,
+                    "flag": true
+                },
+                "x": null
+            },
+            "created_at": "2026-01-01T00:00:04+00:00",
+            "updated_at": "2026-01-01T00:00:04+00:00",
+            "deleted": false
+        },
+        {
+            "id": 6,
+            "visible": true,
+            "status": "approved",
+            "parent_id": null,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 2
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "Needs review @cy",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:05+00:00",
+            "updated_at": "2026-01-01T00:00:06+00:00",
+            "deleted": false
+        },
+        {
+            "id": 7,
+            "visible": true,
+            "status": "hidden",
+            "parent_id": null,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 3
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "Get FREE stuff",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:07+00:00",
+            "updated_at": "2026-01-01T00:00:14+00:00",
+            "deleted": false
+        },
+        {
+            "id": 8,
+            "visible": true,
+            "status": "hidden",
+            "parent_id": null,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 3
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "this is spam",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:08+00:00",
+            "updated_at": "2026-01-01T00:00:08+00:00",
+            "deleted": false
+        },
+        {
+            "id": 9,
+            "visible": true,
+            "status": "hidden",
+            "parent_id": null,
+            "actor": {
+                "type": "ActorTestModel",
+                "id": 1
+            },
+            "commentable": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "comment": "ščťžýáíéúô",
+            "locked": false,
+            "meta": null,
+            "created_at": "2026-01-01T00:00:17+00:00",
+            "updated_at": "2026-01-01T00:00:23+00:00",
+            "deleted": false
+        }
+    ],
+    "mentions": {
+        "before_edits": [
+            {
+                "comment": 1,
+                "handle": "bob",
+                "mentionable": {
+                    "type": "ActorTestModel",
+                    "id": 2
+                },
+                "notified": true
+            },
+            {
+                "comment": 1,
+                "handle": "nobody",
+                "mentionable": null,
+                "notified": false
+            },
+            {
+                "comment": 1,
+                "handle": "team",
+                "mentionable": {
+                    "type": "ActorTestModel",
+                    "id": 2
+                },
+                "notified": true
+            },
+            {
+                "comment": 1,
+                "handle": "team",
+                "mentionable": {
+                    "type": "ActorTestModel",
+                    "id": 3
+                },
+                "notified": true
+            },
+            {
+                "comment": 2,
+                "handle": "ada",
+                "mentionable": {
+                    "type": "ActorTestModel",
+                    "id": 1
+                },
+                "notified": true
+            },
+            {
+                "comment": 6,
+                "handle": "cy",
+                "mentionable": {
+                    "type": "ActorTestModel",
+                    "id": 3
+                },
+                "notified": true
+            }
+        ],
+        "after": [
+            {
+                "comment": 6,
+                "handle": "cy",
+                "mentionable": {
+                    "type": "ActorTestModel",
+                    "id": 3
+                },
+                "notified": true
+            },
+            {
+                "comment": 1,
+                "handle": "cy",
+                "mentionable": {
+                    "type": "ActorTestModel",
+                    "id": 3
+                },
+                "notified": true
+            }
+        ]
+    },
+    "events": [
+        {
+            "event": "CommentCreated",
+            "comment": 1,
+            "status": "approved"
+        },
+        {
+            "event": "CommentMentioned",
+            "comment": 1,
+            "handle": "bob",
+            "mentionable": {
+                "type": "ActorTestModel",
+                "id": 2
+            }
+        },
+        {
+            "event": "CommentMentioned",
+            "comment": 1,
+            "handle": "team",
+            "mentionable": {
+                "type": "ActorTestModel",
+                "id": 3
+            }
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 2,
+            "status": "approved"
+        },
+        {
+            "event": "CommentMentioned",
+            "comment": 2,
+            "handle": "ada",
+            "mentionable": {
+                "type": "ActorTestModel",
+                "id": 1
+            }
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 3,
+            "status": "approved"
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 4,
+            "status": "approved"
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 5,
+            "status": "approved"
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 6,
+            "status": "pending"
+        },
+        {
+            "event": "CommentApproved",
+            "comment": 6,
+            "status": "approved"
+        },
+        {
+            "event": "CommentMentioned",
+            "comment": 6,
+            "handle": "cy",
+            "mentionable": {
+                "type": "ActorTestModel",
+                "id": 3
+            }
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 7,
+            "status": "pending"
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 8,
+            "status": "hidden"
+        },
+        {
+            "event": "CommentUpdated",
+            "comment": 1,
+            "status": "approved"
+        },
+        {
+            "event": "CommentMentioned",
+            "comment": 1,
+            "handle": "cy",
+            "mentionable": {
+                "type": "ActorTestModel",
+                "id": 3
+            }
+        },
+        {
+            "event": "CommentUpdated",
+            "comment": 1,
+            "status": "approved"
+        },
+        {
+            "event": "CommentUpdated",
+            "comment": 1,
+            "status": "approved"
+        },
+        {
+            "event": "CommentUpdated",
+            "comment": 2,
+            "status": "pending"
+        },
+        {
+            "event": "CommentApproved",
+            "comment": 2,
+            "status": "approved"
+        },
+        {
+            "event": "CommentHidden",
+            "comment": 7,
+            "status": "hidden"
+        },
+        {
+            "event": "CommentThreadLocked",
+            "comment": 2,
+            "status": "approved"
+        },
+        {
+            "event": "CommentThreadUnlocked",
+            "comment": 2,
+            "status": "approved"
+        },
+        {
+            "event": "CommentCreated",
+            "comment": 9,
+            "status": "approved"
+        },
+        {
+            "event": "CommentDeleted",
+            "comment": 3,
+            "status": "approved"
+        },
+        {
+            "event": "CommentDeleted",
+            "comment": 4,
+            "status": "approved"
+        },
+        {
+            "event": "CommentHidden",
+            "comment": 8,
+            "status": "hidden"
+        },
+        {
+            "event": "CommentHidden",
+            "comment": 9,
+            "status": "hidden"
+        },
+        {
+            "event": "CommentsTransferred",
+            "from": {
+                "type": "PostTestModel",
+                "id": 1
+            },
+            "to": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "count": 7
+        },
+        {
+            "event": "CommentsTransferred",
+            "from": {
+                "type": "PostTestModel",
+                "id": 1
+            },
+            "to": {
+                "type": "PostTestModel",
+                "id": 2
+            },
+            "count": 0
+        }
+    ]
+}

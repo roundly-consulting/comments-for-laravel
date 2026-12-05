@@ -1,0 +1,241 @@
+{
+    "blocklist": [
+        {
+            "body": "This is SPAM!",
+            "matches": true
+        },
+        {
+            "body": "spammer here",
+            "matches": false
+        },
+        {
+            "body": "Free stuff",
+            "matches": true
+        },
+        {
+            "body": "ffffree",
+            "matches": true
+        },
+        {
+            "body": "go f*ck yourself",
+            "matches": true
+        },
+        {
+            "body": "Ölfass voll",
+            "matches": true
+        },
+        {
+            "body": "das ölfass",
+            "matches": true
+        },
+        {
+            "body": "aXb",
+            "matches": false
+        },
+        {
+            "body": "a.b c",
+            "matches": true
+        },
+        {
+            "body": "start\nend",
+            "matches": true
+        },
+        {
+            "body": "line\nstart",
+            "matches": true
+        },
+        {
+            "body": "line\nrestart",
+            "matches": false
+        },
+        {
+            "body": "café spam",
+            "matches": true
+        },
+        {
+            "body": "/unclosed( it",
+            "matches": false
+        },
+        {
+            "body": "nothing to see",
+            "matches": false
+        }
+    ],
+    "held": {
+        "pending": {
+            "clean": null,
+            "blocked": "pending"
+        },
+        "hidden": {
+            "clean": null,
+            "blocked": "hidden"
+        },
+        "reject": {
+            "clean": null,
+            "blocked": "This comment contains content that is not allowed."
+        }
+    },
+    "mentions": [
+        {
+            "body": "hi @alice.",
+            "handles": [
+                "alice"
+            ]
+        },
+        {
+            "body": "@bob-smith, @c_d and @e.f",
+            "handles": [
+                "bob-smith",
+                "c_d",
+                "e.f"
+            ]
+        },
+        {
+            "body": "mail me at a@b.com",
+            "handles": []
+        },
+        {
+            "body": "@@x",
+            "handles": [
+                "x"
+            ]
+        },
+        {
+            "body": "@a.b.c... done",
+            "handles": [
+                "a.b.c"
+            ]
+        },
+        {
+            "body": "(@paren) [@bracket]",
+            "handles": [
+                "paren",
+                "bracket"
+            ]
+        },
+        {
+            "body": "@-bad @_ok @.dot",
+            "handles": [
+                "_ok"
+            ]
+        },
+        {
+            "body": "@über @x",
+            "handles": [
+                "x"
+            ]
+        },
+        {
+            "body": "dup @a @a @A",
+            "handles": [
+                "a",
+                "A"
+            ]
+        },
+        {
+            "body": "@john.doe's turn",
+            "handles": [
+                "john.doe"
+            ]
+        },
+        {
+            "body": "trailing @",
+            "handles": []
+        },
+        {
+            "body": "tab\t@tab",
+            "handles": [
+                "tab"
+            ]
+        },
+        {
+            "body": "@9lives @x-",
+            "handles": [
+                "9lives",
+                "x"
+            ]
+        }
+    ],
+    "rendering": {
+        "uuids": [
+            "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d"
+        ],
+        "strip": "See  and , not [media:123] nor [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|bad variant].",
+        "keep": "See [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d] and [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|thumb], not [media:123] nor [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|bad variant].",
+        "disabled": "See [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d] and [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|thumb], not [media:123] nor [media:0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d|bad variant]."
+    },
+    "meta_paths": [
+        {
+            "path": "tickets.role",
+            "column": "meta->tickets->role"
+        },
+        {
+            "path": "a",
+            "column": "meta->a"
+        },
+        {
+            "path": "a_1.b2",
+            "column": "meta->a_1->b2"
+        },
+        {
+            "path": "Tickets.role",
+            "column": null
+        },
+        {
+            "path": "a..b",
+            "column": null
+        },
+        {
+            "path": ".a",
+            "column": null
+        },
+        {
+            "path": "a.",
+            "column": null
+        },
+        {
+            "path": "a.0",
+            "column": null
+        },
+        {
+            "path": "0",
+            "column": null
+        },
+        {
+            "path": "a-b",
+            "column": null
+        },
+        {
+            "path": "a.b c",
+            "column": null
+        },
+        {
+            "path": "",
+            "column": null
+        }
+    ],
+    "messages": {
+        "en": {
+            "body_empty": "A comment body cannot be empty.",
+            "body_too_long": "A comment body cannot be longer than 5000 characters.",
+            "max_depth_exceeded": "A reply cannot be nested deeper than 5 levels.",
+            "rejected": "This comment contains content that is not allowed.",
+            "locked": "This thread is locked and cannot accept new or edited comments.",
+            "foreign_parent": "A reply must be posted on the same subject as the comment it replies to.",
+            "unauthorized": "You are not authorized to perform this comment action.",
+            "invalid_meta_path": "The comment meta path [Tickets.role] is invalid. Use dot-separated segments of lowercase letters, digits and underscores, none of them digits only.",
+            "transfer_same_subject": "Comments cannot be transferred to the subject they already belong to."
+        },
+        "sk": {
+            "body_empty": "Text komentára nemôže byť prázdny.",
+            "body_too_long": "Text komentára môže mať najviac 5000 znakov.",
+            "max_depth_exceeded": "Odpoveď nie je možné vnoriť hlbšie ako do úrovne 5.",
+            "rejected": "Tento komentár obsahuje nepovolený obsah.",
+            "locked": "Toto vlákno je uzamknuté, preto v ňom nie je možné pridávať ani upravovať komentáre.",
+            "foreign_parent": "Odpoveď musí byť pridaná k tomu istému záznamu ako komentár, na ktorý odpovedá.",
+            "unauthorized": "Nemáte oprávnenie vykonať túto akciu s komentárom.",
+            "invalid_meta_path": "Cesta k metaúdajom komentára [Tickets.role] je neplatná. Použite segmenty oddelené bodkou, zložené z malých písmen, číslic a podčiarkovníkov, pričom žiadny segment nesmie obsahovať iba číslice.",
+            "transfer_same_subject": "Komentáre nie je možné presunúť na záznam, ku ktorému už patria."
+        }
+    }
+}
