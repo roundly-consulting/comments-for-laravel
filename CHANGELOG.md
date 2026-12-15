@@ -4,6 +4,13 @@ All notable changes to `comments-for-laravel` are documented in this file. The f
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- A `comments.mention_resolver` that throws no longer leaves the comment stored: mentions now
+  resolve before the row is written, and the row and its mention rows commit together.
+
 ## 2.1.0 - 2026-11-09
 
 ### Added

@@ -68,11 +68,19 @@ final readonly class WriteCommentAction
             $attributes['meta'] = $data->meta;
         }
 
-        $comment = CommentModel::class()::query()->create($attributes);
+        // Mentions resolve before the row is stored, so a resolver that throws leaves no comment
+        // (and no CommentCreated) behind; the row and its mention rows then commit together.
+        $resolved = $this->syncMentions->resolve($body, $data->author);
 
-        $this->syncMentions->execute($comment);
+        $query = CommentModel::class()::query();
 
-        return $comment;
+        return $query->getConnection()->transaction(function () use ($query, $attributes, $resolved): Comment {
+            $comment = $query->create($attributes);
+
+            $this->syncMentions->execute($comment, $resolved);
+
+            return $comment;
+        });
     }
 
     private function validateBody(string $body): string

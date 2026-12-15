@@ -30,10 +30,17 @@ final readonly class SyncCommentMentionsAction
      * handles are deleted, and new handles are stored and resolved via the configured
      * resolver — a handle resolving to a {@see MentionableGroup} is stored once per member. Notifying is {@see NotifyCommentMentionsAction}'s: CommentMentioned fires
      * once per person, and only while the comment is approved — so editing a comment never
-     * re-notifies the people it already notified (even under a different handle).
+     * re-notifies the people it already notified (even under a different handle). A new handle's
+     * targets come from `$resolved` ({@see self::resolve()}) when it holds them.
+     *
+     * @param  array<string, list<Model|null>>  $resolved
      */
-    public function execute(Comment $comment): void
+    public function execute(Comment $comment, array $resolved = []): void
     {
+        $author = $comment->actor_type === null || ! is_scalar($comment->actor_id)
+            ? null
+            : $comment->actor_type.'|'.$comment->actor_id;
+
         /** @var Collection<int, CommentMention> $existing */
         $existing = $comment->mentions()->get();
 
@@ -58,7 +65,7 @@ final readonly class SyncCommentMentionsAction
                 continue;
             }
 
-            foreach ($this->targets($handle, $comment) as $mentionable) {
+            foreach ($resolved[$handle] ?? $this->targets($handle, $author) as $mentionable) {
                 $mention = $comment->mentions()->make([
                     'handle' => $handle,
                     'mentionable_id' => $mentionable?->getKey(),
@@ -76,6 +83,27 @@ final readonly class SyncCommentMentionsAction
         }
 
         $this->notify->execute($comment);
+    }
+
+    /**
+     * Who each `@handle` in a body about to be written mentions, resolved before the comment is
+     * stored: a resolver that throws then leaves no comment behind.
+     *
+     * @return array<string, list<Model|null>>
+     */
+    public function resolve(string $body, ?Model $author): array
+    {
+        $identity = $author === null || ! is_scalar($author->getKey())
+            ? null
+            : $author->getMorphClass().'|'.$author->getKey();
+
+        $resolved = [];
+
+        foreach ($this->parse($body) as $handle) {
+            $resolved[$handle] = $this->targets($handle, $identity);
+        }
+
+        return $resolved;
     }
 
     /**
@@ -102,14 +130,14 @@ final readonly class SyncCommentMentionsAction
      *
      * @return list<Model|null>
      */
-    private function targets(string $handle, Comment $comment): array
+    private function targets(string $handle, ?string $author): array
     {
         $resolver = $this->resolver();
 
         $resolved = $resolver === null ? null : $resolver($handle);
 
         if ($resolved instanceof MentionableGroup) {
-            $members = $this->members($resolved, $comment);
+            $members = $this->members($resolved, $author);
 
             return $members === [] ? [null] : $members;
         }
@@ -120,12 +148,8 @@ final readonly class SyncCommentMentionsAction
     /**
      * @return list<Model>
      */
-    private function members(MentionableGroup $group, Comment $comment): array
+    private function members(MentionableGroup $group, ?string $author): array
     {
-        $author = $comment->actor_type === null || ! is_scalar($comment->actor_id)
-            ? null
-            : $comment->actor_type.'|'.$comment->actor_id;
-
         $members = [];
 
         foreach ($group->mentionableMembers() as $member) {

@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 use Illuminate\Support\Facades\Event;
 use RoundlyConsulting\Comments\Contracts\MentionableGroup;
+use RoundlyConsulting\Comments\Events\CommentCreated;
 use RoundlyConsulting\Comments\Events\CommentMentioned;
 use RoundlyConsulting\Comments\Facades\Comments;
+use RoundlyConsulting\Comments\Models\Comment;
 use RoundlyConsulting\Comments\Models\CommentMention;
 use RoundlyConsulting\Comments\Tests\ActorTestModel;
 use RoundlyConsulting\Comments\Tests\Fixtures\MentionGroupFixture;
@@ -139,4 +141,17 @@ it('skips a member that has no key yet', function (): void {
     Comments::on(PostTestModel::create())->body('ping @team')->post();
 
     expect(mentionedActorIds())->toBe([$bob->getKey()]);
+});
+
+it('stores no comment when the mention resolver fails', function (): void {
+    config()->set('comments.mention_resolver', function (string $handle): never {
+        throw new RuntimeException('resolver down');
+    });
+    Event::fake([CommentCreated::class]);
+    $post = PostTestModel::create();
+
+    expect(fn () => Comments::on($post)->body('ping @team')->post())->toThrow(RuntimeException::class, 'resolver down');
+
+    expect(Comment::query()->count())->toBe(0);
+    Event::assertNotDispatched(CommentCreated::class);
 });
