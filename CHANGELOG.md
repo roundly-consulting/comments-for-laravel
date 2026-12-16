@@ -6,6 +6,8 @@ All notable changes to `comments-for-laravel` are documented in this file. The f
 
 ## Unreleased
 
+## 2.2.0 - 2026-12-16
+
 ### Fixed
 
 - An edit never re-notifies a mention, as documented: removing a mention and adding it back in a
