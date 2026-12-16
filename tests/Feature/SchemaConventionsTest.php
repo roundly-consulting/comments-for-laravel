@@ -63,8 +63,8 @@ it('emits the comment_revisions columns', function (): void {
     ]);
 });
 
-it('emits the comment_mention_notifications columns', function (): void {
-    expect(Schema::getColumnListing('comment_mention_notifications'))->toBe([
+it('emits the comment_mentions_sent columns', function (): void {
+    expect(Schema::getColumnListing('comment_mentions_sent'))->toBe([
         'id',
         'comment_id',
         'mentionable_type',
@@ -85,9 +85,9 @@ it('keeps the morph indexes', function (string $table, string $index): void {
     ['comment_revisions', 'comment_revisions_editor_type_editor_id_index'],
     // Backs the row lock: two edits can never claim the same revision number.
     ['comment_revisions', 'comment_revisions_comment_id_revision_unique'],
-    ['comment_mention_notifications', 'comment_mention_notifications_mentionable_type_mentionable_id_index'],
+    ['comment_mentions_sent', 'comment_mentions_sent_mentionable_type_mentionable_id_index'],
     // The claim: one insert per person and comment wins, and only it notifies.
-    ['comment_mention_notifications', 'comment_mention_notifications_comment_id_mentionable_type_mentionable_id_unique'],
+    ['comment_mentions_sent', 'comment_mentions_sent_unique'],
 ]);
 
 it('keeps morph nullability', function (string $table, string $column, bool $nullable): void {
@@ -105,7 +105,7 @@ it('keeps morph nullability', function (string $table, string $column, bool $nul
     ['comments', 'commentable_type', false],
     ['comment_locks', 'lockable_id', false],
     // Only a mention that resolved to someone notifies.
-    ['comment_mention_notifications', 'mentionable_id', false],
+    ['comment_mentions_sent', 'mentionable_id', false],
     // Every comment written before 1.1.0 has no metadata.
     ['comments', 'meta', true],
 ]);

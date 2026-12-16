@@ -18,7 +18,7 @@ use RoundlyConsulting\Comments\Models\CommentMention;
  * a moderator's hide) notifies nobody: its resolved mentions wait, and fire once it is approved.
  * Each person is notified once per comment, for the comment's whole life: `notified_at` is
  * claimed with a conditional UPDATE, and the person is recorded in
- * `comment_mention_notifications`, whose unique index only one insert wins. So a repeat (or
+ * `comment_mentions_sent`, whose unique index only one insert wins. So a repeat (or
  * concurrent) approval, a hide/approve round trip or an edit never re-notifies — not when the
  * same person is mentioned again under another handle, and not when an edit removes the mention
  * and a later edit adds it back.
@@ -27,7 +27,7 @@ use RoundlyConsulting\Comments\Models\CommentMention;
  */
 final readonly class NotifyCommentMentionsAction
 {
-    public const string TABLE = 'comment_mention_notifications';
+    public const string TABLE = 'comment_mentions_sent';
 
     public function execute(Comment $comment): void
     {

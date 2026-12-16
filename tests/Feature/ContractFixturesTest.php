@@ -93,7 +93,7 @@ afterEach(function (): void {
 it('matches the schema contract fixture', function (): void {
     $tables = [];
 
-    foreach (['comments', 'comment_mentions', 'comment_locks', 'comment_revisions', 'comment_mention_notifications'] as $table) {
+    foreach (['comments', 'comment_mentions', 'comment_locks', 'comment_revisions', 'comment_mentions_sent'] as $table) {
         $indexes = array_map(static fn (array $index): array => [
             'name' => $index['name'],
             'columns' => $index['columns'],

@@ -163,7 +163,7 @@ it('remembers who a comment notified', function (): void {
     $comment = Comments::on(PostTestModel::create())->body('hi @alice and @ghost')->post();
     Comments::update($comment, 'hi');
 
-    expect(DB::table('comment_mention_notifications')->get(['comment_id', 'mentionable_type', 'mentionable_id'])->map(fn (object $row): array => (array) $row)->all())
+    expect(DB::table('comment_mentions_sent')->get(['comment_id', 'mentionable_type', 'mentionable_id'])->map(fn (object $row): array => (array) $row)->all())
         ->toEqual([['comment_id' => $comment->getKey(), 'mentionable_type' => $alice->getMorphClass(), 'mentionable_id' => $alice->getKey()]]);
 });
 
@@ -174,10 +174,10 @@ it('copies mentions notified before the upgrade, so an upgrade re-notifies no on
     $comment = Comments::on(PostTestModel::create())->body('hi @alice and @Alice and @ghost')->post();
 
     // A 2.1 install: the mention rows carry `notified_at`, the table does not exist yet.
-    Schema::drop('comment_mention_notifications');
-    (require __DIR__.'/../../database/migrations/0001_01_01_000003_create_comment_mention_notifications_table.php')->up();
+    Schema::drop('comment_mentions_sent');
+    (require __DIR__.'/../../database/migrations/0001_01_01_000003_create_comment_mentions_sent_table.php')->up();
 
-    expect(DB::table('comment_mention_notifications')->count())->toBe(1);
+    expect(DB::table('comment_mentions_sent')->count())->toBe(1);
 
     Event::fake([CommentMentioned::class]);
 

@@ -418,7 +418,7 @@
         ],
         "foreign_keys": []
     },
-    "comment_mention_notifications": {
+    "comment_mentions_sent": {
         "columns": [
             {
                 "name": "id",
@@ -458,22 +458,22 @@
         ],
         "indexes": [
             {
-                "name": "comment_mention_notifications_comment_id_mentionable_type_mentionable_id_unique",
+                "name": "comment_mentions_sent_mentionable_type_mentionable_id_index",
+                "columns": [
+                    "mentionable_type",
+                    "mentionable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "comment_mentions_sent_unique",
                 "columns": [
                     "comment_id",
                     "mentionable_type",
                     "mentionable_id"
                 ],
                 "unique": true,
-                "primary": false
-            },
-            {
-                "name": "comment_mention_notifications_mentionable_type_mentionable_id_index",
-                "columns": [
-                    "mentionable_type",
-                    "mentionable_id"
-                ],
-                "unique": false,
                 "primary": false
             },
             {

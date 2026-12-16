@@ -18,7 +18,8 @@ $migrations = __DIR__.'/../../database/migrations';
  * auto-loading them; doing both runs both copies and dies on a duplicate table (bug #5, on
  * three packages). `4` pins the file count — the frozen `create_comments_table`, the
  * additive `add_meta_to_comments_table` (1.1.0), `create_comment_revisions_table` (edit
- * history) and `create_comment_mention_notifications_table` (who a comment notified) — so neither check can pass over an empty or relocated directory.
+ * history) and `create_comment_mentions_sent_table` (who a comment notified) — so neither
+ * check can pass over an empty or relocated directory.
  */
 it('never auto-loads its migrations — the host publishes them', function (): void {
     expect(CommentsServiceProvider::class)->toNotAutoLoadMigrations();

@@ -60,8 +60,8 @@ it('emits byte-identical morph columns on the bigint default', function (): void
         ->and(morphKtColumn('comment_mentions', 'mentionable_type'))->toBe($optType)
         ->and(morphKtColumn('comment_revisions', 'editor_id'))->toBe($opt)
         ->and(morphKtColumn('comment_revisions', 'editor_type'))->toBe($optType)
-        ->and(morphKtColumn('comment_mention_notifications', 'mentionable_id'))->toBe($req)
-        ->and(morphKtColumn('comment_mention_notifications', 'mentionable_type'))->toBe($reqType);
+        ->and(morphKtColumn('comment_mentions_sent', 'mentionable_id'))->toBe($req)
+        ->and(morphKtColumn('comment_mentions_sent', 'mentionable_type'))->toBe($reqType);
 
     Schema::dropIfExists('kt_ref');
 });
@@ -69,7 +69,7 @@ it('emits byte-identical morph columns on the bigint default', function (): void
 it('renders each configured key type as a distinct real column type', function (string $keyType, string $expected): void {
     config()->set('comments.key_type', $keyType);
 
-    Schema::dropIfExists('comment_mention_notifications');
+    Schema::dropIfExists('comment_mentions_sent');
     Schema::dropIfExists('comment_revisions');
     Schema::dropIfExists('comment_locks');
     Schema::dropIfExists('comment_mentions');
@@ -78,7 +78,7 @@ it('renders each configured key type as a distinct real column type', function (
     $migration = require __DIR__.'/../../database/migrations/0001_01_01_000000_create_comments_table.php';
     $migration->up();
     (require __DIR__.'/../../database/migrations/0001_01_01_000002_create_comment_revisions_table.php')->up();
-    (require __DIR__.'/../../database/migrations/0001_01_01_000003_create_comment_mention_notifications_table.php')->up();
+    (require __DIR__.'/../../database/migrations/0001_01_01_000003_create_comment_mentions_sent_table.php')->up();
 
     // Every polymorphic id column follows the configured type, not just the first.
     expect(morphKtColumn('comments', 'commentable_id')['type'])->toBe($expected)
@@ -86,7 +86,7 @@ it('renders each configured key type as a distinct real column type', function (
         ->and(morphKtColumn('comments', 'actor_id')['type'])->toBe($expected)
         ->and(morphKtColumn('comment_mentions', 'mentionable_id')['type'])->toBe($expected)
         ->and(morphKtColumn('comment_locks', 'lockable_id')['type'])->toBe($expected)
-        ->and(morphKtColumn('comment_mention_notifications', 'mentionable_id')['type'])->toBe($expected)
+        ->and(morphKtColumn('comment_mentions_sent', 'mentionable_id')['type'])->toBe($expected)
         // The morph *type* column is a class-name string on every key type.
         ->and(morphKtColumn('comments', 'commentable_type')['type'])->toBe('character varying(255)');
 })->with([

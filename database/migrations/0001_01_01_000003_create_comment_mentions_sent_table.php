@@ -23,16 +23,16 @@ return new class extends Migration
     {
         $keyType = KeyType::fromConfig('comments.key_type');
 
-        Schema::create('comment_mention_notifications', function (Blueprint $table) use ($keyType): void {
+        Schema::create('comment_mentions_sent', function (Blueprint $table) use ($keyType): void {
             $table->id();
             $table->foreignId('comment_id');
             $table->morphKey('mentionable', $keyType, nullable: false);
             $table->timestamp('notified_at');
 
-            $table->unique(['comment_id', 'mentionable_type', 'mentionable_id']);
+            $table->unique(['comment_id', 'mentionable_type', 'mentionable_id'], 'comment_mentions_sent_unique');
         });
 
-        DB::table('comment_mention_notifications')->insertUsing(
+        DB::table('comment_mentions_sent')->insertUsing(
             ['comment_id', 'mentionable_type', 'mentionable_id', 'notified_at'],
             static fn (Builder $query): Builder => $query
                 ->from('comment_mentions')
