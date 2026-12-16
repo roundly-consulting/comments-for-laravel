@@ -854,15 +854,6 @@
             "status": "approved"
         },
         {
-            "event": "CommentMentioned",
-            "comment": 1,
-            "handle": "cy",
-            "mentionable": {
-                "type": "ActorTestModel",
-                "id": 3
-            }
-        },
-        {
             "event": "CommentUpdated",
             "comment": 1,
             "status": "approved"

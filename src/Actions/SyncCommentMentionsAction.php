@@ -30,7 +30,8 @@ final readonly class SyncCommentMentionsAction
      * handles are deleted, and new handles are stored and resolved via the configured
      * resolver — a handle resolving to a {@see MentionableGroup} is stored once per member. Notifying is {@see NotifyCommentMentionsAction}'s: CommentMentioned fires
      * once per person, and only while the comment is approved — so editing a comment never
-     * re-notifies the people it already notified (even under a different handle). A new handle's
+     * re-notifies the people it already notified (even under a different handle, or after an
+     * edit removed the mention and a later one added it back). A new handle's
      * targets come from `$resolved` ({@see self::resolve()}) when it holds them.
      *
      * @param  array<string, list<Model|null>>  $resolved
@@ -44,12 +45,12 @@ final readonly class SyncCommentMentionsAction
         /** @var Collection<int, CommentMention> $existing */
         $existing = $comment->mentions()->get();
 
-        // Read before the dropped rows go: a person re-mentioned under another handle keeps
-        // the notification they already had.
-        $notified = $existing
-            ->filter(fn (CommentMention $mention): bool => $mention->notified_at !== null)
-            ->map(fn (CommentMention $mention): ?string => $mention->mentionedIdentity())
-            ->filter()
+        // Everyone the comment ever notified, under any handle and also when an edit dropped
+        // their mention: a new row for one of them is stored as already notified.
+        $notified = $comment->getConnection()->table(NotifyCommentMentionsAction::TABLE)
+            ->where('comment_id', $comment->getKey())
+            ->get(['mentionable_type', 'mentionable_id'])
+            ->map(fn (object $row): string => $row->mentionable_type.'|'.$row->mentionable_id)
             ->all();
 
         $handles = $this->parse($comment->comment);

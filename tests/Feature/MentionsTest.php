@@ -5,6 +5,7 @@ declare(strict_types=1);
 use Illuminate\Database\Events\QueryExecuted;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\Schema;
 use RoundlyConsulting\Comments\Enums\CommentStatus;
 use RoundlyConsulting\Comments\Events\CommentMentioned;
 use RoundlyConsulting\Comments\Facades\Comments;
@@ -111,6 +112,79 @@ it('does not re-notify on an edit that keeps the same mentions', function (): vo
 
     Event::assertNotDispatched(CommentMentioned::class);
     expect($comment->mentions()->pluck('handle')->all())->toBe(['Alice']);
+});
+
+it('never re-notifies a mention that an edit removed and a later edit re-added', function (): void {
+    $alice = ActorTestModel::create();
+    $bob = ActorTestModel::create();
+    config()->set('comments.mention_resolver', fn (string $handle): ?ActorTestModel => match (strtolower($handle)) {
+        'alice' => $alice,
+        'bob' => $bob,
+        default => null,
+    });
+
+    $comment = Comments::on(PostTestModel::create())->body('hi @alice')->post();
+
+    Event::fake([CommentMentioned::class]);
+
+    Comments::update($comment, 'hi @bob');
+    Comments::update($comment, 'hi @bob and @alice');
+    // Under another handle too: the person was notified, not the handle.
+    Comments::update($comment, 'hi @bob');
+    Comments::update($comment, 'hi @bob and @Alice');
+
+    Event::assertDispatchedTimes(CommentMentioned::class, 1);
+    Event::assertDispatched(CommentMentioned::class, fn (CommentMentioned $event): bool => $event->mention->mentionable?->is($bob) === true);
+    expect($comment->mentions()->where('handle', 'Alice')->sole()->notified_at)->not->toBeNull();
+});
+
+it('never re-notifies a re-added mention once a held edit is approved', function (): void {
+    $alice = ActorTestModel::create();
+    config()->set('comments.mention_resolver', fn (string $handle): ?ActorTestModel => $handle === 'alice' ? $alice : null);
+    config()->set('comments.blocklist', ['spam']);
+    config()->set('comments.blocklist_action', 'pending');
+
+    $comment = Comments::on(PostTestModel::create())->body('hi @alice')->post();
+
+    Event::fake([CommentMentioned::class]);
+
+    Comments::update($comment, 'hi there');
+    Comments::update($comment, 'spam for @alice');
+    expect($comment->fresh()?->status)->toBe(CommentStatus::Pending);
+    Comments::approve($comment);
+
+    Event::assertNotDispatched(CommentMentioned::class);
+});
+
+it('remembers who a comment notified', function (): void {
+    $alice = ActorTestModel::create();
+    config()->set('comments.mention_resolver', fn (string $handle): ?ActorTestModel => $handle === 'alice' ? $alice : null);
+
+    $comment = Comments::on(PostTestModel::create())->body('hi @alice and @ghost')->post();
+    Comments::update($comment, 'hi');
+
+    expect(DB::table('comment_mention_notifications')->get(['comment_id', 'mentionable_type', 'mentionable_id'])->map(fn (object $row): array => (array) $row)->all())
+        ->toEqual([['comment_id' => $comment->getKey(), 'mentionable_type' => $alice->getMorphClass(), 'mentionable_id' => $alice->getKey()]]);
+});
+
+it('copies mentions notified before the upgrade, so an upgrade re-notifies no one', function (): void {
+    $alice = ActorTestModel::create();
+    config()->set('comments.mention_resolver', fn (string $handle): ?ActorTestModel => strtolower($handle) === 'alice' ? $alice : null);
+
+    $comment = Comments::on(PostTestModel::create())->body('hi @alice and @Alice and @ghost')->post();
+
+    // A 2.1 install: the mention rows carry `notified_at`, the table does not exist yet.
+    Schema::drop('comment_mention_notifications');
+    (require __DIR__.'/../../database/migrations/0001_01_01_000003_create_comment_mention_notifications_table.php')->up();
+
+    expect(DB::table('comment_mention_notifications')->count())->toBe(1);
+
+    Event::fake([CommentMentioned::class]);
+
+    Comments::update($comment, 'hi');
+    Comments::update($comment, 'hi @alice');
+
+    Event::assertNotDispatched(CommentMentioned::class);
 });
 
 it('resolves a mention at the end of a sentence', function (): void {

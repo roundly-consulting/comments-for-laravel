@@ -8,6 +8,13 @@ All notable changes to `comments-for-laravel` are documented in this file. The f
 
 ### Fixed
 
+- An edit never re-notifies a mention, as documented: removing a mention and adding it back in a
+  later edit no longer fires `CommentMentioned` again. Who a comment notified is now kept in the
+  new `comment_mention_notifications` table (one row per comment and person; its unique index is
+  the claim, so concurrent writes notify once). Needs the new
+  `create_comment_mention_notifications_table` migration: publish `comments-migrations` again and
+  run `migrate`. It copies in every mention notified before the upgrade, so upgrading re-notifies
+  no one.
 - A `comments.mention_resolver` that throws no longer leaves the comment stored: mentions now
   resolve before the row is written, and the row and its mention rows commit together.
 

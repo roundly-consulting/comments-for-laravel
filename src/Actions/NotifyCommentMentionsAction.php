@@ -16,14 +16,19 @@ use RoundlyConsulting\Comments\Models\CommentMention;
  *
  * A comment the moderation layer holds back (blocklist `pending`/`hidden`, `require_approval`,
  * a moderator's hide) notifies nobody: its resolved mentions wait, and fire once it is approved.
- * Each person is notified once per comment — `notified_at` is claimed with a conditional UPDATE,
- * so a repeat (or concurrent) approval, a hide/approve round trip or an edit never re-notifies,
- * even when the same person is mentioned again under another handle.
+ * Each person is notified once per comment, for the comment's whole life: `notified_at` is
+ * claimed with a conditional UPDATE, and the person is recorded in
+ * `comment_mention_notifications`, whose unique index only one insert wins. So a repeat (or
+ * concurrent) approval, a hide/approve round trip or an edit never re-notifies — not when the
+ * same person is mentioned again under another handle, and not when an edit removes the mention
+ * and a later edit adds it back.
  *
  * @internal
  */
 final readonly class NotifyCommentMentionsAction
 {
+    public const string TABLE = 'comment_mention_notifications';
+
     public function execute(Comment $comment): void
     {
         if ($comment->status !== CommentStatus::Approved) {
@@ -35,23 +40,8 @@ final readonly class NotifyCommentMentionsAction
             ->orderBy('id')
             ->get();
 
-        $notified = $mentions
-            ->filter(fn (CommentMention $mention): bool => $mention->notified_at !== null)
-            ->map(fn (CommentMention $mention): ?string => $mention->mentionedIdentity())
-            ->all();
-
         foreach ($mentions as $mention) {
-            if ($mention->notified_at !== null) {
-                continue;
-            }
-
-            $identity = $mention->mentionedIdentity();
-            $alreadyNotified = in_array($identity, $notified, true);
-            $notified[] = $identity;
-
-            $claimed = $this->claim($mention);
-
-            if ($claimed && ! $alreadyNotified) {
+            if ($mention->notified_at === null && $this->claim($mention) && $this->record($mention)) {
                 CommentMentioned::dispatch($mention);
             }
         }
@@ -75,5 +65,19 @@ final readonly class NotifyCommentMentionsAction
         }
 
         return $claimed;
+    }
+
+    /**
+     * Record that the comment notified the mentioned person: true when no row (of this or an
+     * earlier mention of the same person) had recorded it yet.
+     */
+    private function record(CommentMention $mention): bool
+    {
+        return $mention->getConnection()->table(self::TABLE)->insertOrIgnore([
+            'comment_id' => $mention->comment_id,
+            'mentionable_type' => $mention->mentionable_type,
+            'mentionable_id' => $mention->mentionable_id,
+            'notified_at' => $mention->notified_at,
+        ]) === 1;
     }
 }

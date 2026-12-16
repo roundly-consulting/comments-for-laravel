@@ -417,5 +417,74 @@
             }
         ],
         "foreign_keys": []
+    },
+    "comment_mention_notifications": {
+        "columns": [
+            {
+                "name": "id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": true
+            },
+            {
+                "name": "comment_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "mentionable_type",
+                "type": "varchar",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "mentionable_id",
+                "type": "integer",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            },
+            {
+                "name": "notified_at",
+                "type": "datetime",
+                "nullable": false,
+                "default": null,
+                "auto_increment": false
+            }
+        ],
+        "indexes": [
+            {
+                "name": "comment_mention_notifications_comment_id_mentionable_type_mentionable_id_unique",
+                "columns": [
+                    "comment_id",
+                    "mentionable_type",
+                    "mentionable_id"
+                ],
+                "unique": true,
+                "primary": false
+            },
+            {
+                "name": "comment_mention_notifications_mentionable_type_mentionable_id_index",
+                "columns": [
+                    "mentionable_type",
+                    "mentionable_id"
+                ],
+                "unique": false,
+                "primary": false
+            },
+            {
+                "name": "primary",
+                "columns": [
+                    "id"
+                ],
+                "unique": true,
+                "primary": true
+            }
+        ],
+        "foreign_keys": []
     }
 }
